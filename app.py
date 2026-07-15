@@ -4,6 +4,7 @@ from tensorflow.keras.preprocessing import image
 import numpy as np
 from PIL import Image
 import os
+import base64
 
 # Page configuration
 st.set_page_config(
@@ -176,7 +177,41 @@ else:
             
     # Sidebar with info
     with st.sidebar:
-        st.header("About the Model")
+        # Developer Profile Section
+        st.markdown("<h3 style='text-align: center; color: #1E3A8A;'>👨‍💻 About Developer</h3>", unsafe_allow_html=True)
+        
+        photo_path = os.path.join("images", "Mukhpal_pic.jpeg")
+        if os.path.exists(photo_path):
+            with open(photo_path, "rb") as f:
+                img_data = f.read()
+            img_b64 = base64.b64encode(img_data).decode()
+            st.markdown(
+                f'''
+                <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                    <div style="width: 140px; height: 140px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #3B82F6, #10B981); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.15);">
+                        <img src="data:image/jpeg;base64,{img_b64}" 
+                             style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 3px solid white;">
+                    </div>
+                </div>
+                ''',
+                unsafe_allow_html=True
+            )
+            
+        st.markdown("""
+        <div style="text-align: center;">
+            <h4 style="margin: 0;">Mukhpal</h4>
+            <p style="color: #64748B; font-size: 0.95rem; margin-top: 5px;">
+                Passionate developer leveraging Deep Learning to build impactful healthcare solutions.
+            </p>
+            <a href="https://github.com/Mukhpal664" target="_blank" style="text-decoration: none;">
+                <img src="https://img.shields.io/badge/GitHub-Profile-blue?style=for-the-badge&logo=github">
+            </a>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        st.divider()
+        
+        st.header("🔬 About the Model")
         st.markdown("""
         This AI application uses a deep learning model to classify chest X-Rays.
         
